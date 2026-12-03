@@ -7,8 +7,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class TemplateManageScreen extends Screen {
@@ -31,7 +29,6 @@ public class TemplateManageScreen extends Screen {
             Map<String, ClickTemplate> tplMap = ModConfig.templates.get(guiClass);
             String defaultName = ModConfig.defaultTemplate.getOrDefault(guiClass, "");
 
-            // GUI类名标题
             currentY += 8;
 
             for (Map.Entry<String, ClickTemplate> entry : tplMap.entrySet()) {
@@ -68,10 +65,6 @@ public class TemplateManageScreen extends Screen {
                 ).bounds(listLeft + btnWidth + 5, currentY, btnWidth, 20).build();
                 this.addRenderableWidget(deleteBtn);
 
-                // 模板名称+操作数
-                int textX = listLeft + btnWidth * 2 + 15;
-                String text = tplName + "  (操作数: " + entry.getValue().actions.size() + ")";
-                // 文字在render里绘制，这里只算位置
                 currentY += entryHeight;
             }
             currentY += 10;
@@ -86,7 +79,7 @@ public class TemplateManageScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics);
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 15, 0xFFFFFF);
         guiGraphics.drawCenteredString(this.font, "§7按 ESC 关闭", this.width / 2, this.height - 25, 0xCCCCCC);
 
