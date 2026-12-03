@@ -19,23 +19,23 @@ public class PlaybackManager {
     private static Iterator<ClickTemplate.BaseAction> actionIterator;
     private static ClickTemplate.BaseAction nextAction;
     private static boolean waitingInternal = false;
-    private long waitEndTime;
+    private static long waitEndTime;
 
     public static boolean startPlayback(String guiClassName) {
         Minecraft mc = Minecraft.getInstance();
         Screen currentScreen = mc.screen;
 
         if (currentScreen == null) {
-            mc.player.sendSystemMessage(Component.literal("§c请先打开目标GUI"));
+            mc.player.displayClientMessage(Component.literal("§c请先打开目标GUI"), false);
             return false;
         }
         if (!currentScreen.getClass().getName().equals(guiClassName)) {
-            mc.player.sendSystemMessage(Component.literal("§c当前GUI与模板不匹配"));
+            mc.player.displayClientMessage(Component.literal("§c当前GUI与模板不匹配"), false);
             return false;
         }
         ClickTemplate template = ModConfig.getDefaultTemplate(guiClassName);
         if (template == null || template.actions.isEmpty()) {
-            mc.player.sendSystemMessage(Component.literal("§c未找到对应GUI的录制模板"));
+            mc.player.displayClientMessage(Component.literal("§c未找到对应GUI的录制模板"), false);
             return false;
         }
 
@@ -64,7 +64,7 @@ public class PlaybackManager {
         if (actionIterator.hasNext()) nextAction = actionIterator.next();
         waitingInternal = false;
 
-        mc.player.sendSystemMessage(Component.literal("§a开始回放..."));
+        mc.player.displayClientMessage(Component.literal("§a开始回放..."), false);
         return true;
     }
 
@@ -99,7 +99,7 @@ public class PlaybackManager {
                 // 等待节点中允许GUI暂时关闭
                 if (!waitingInternal) {
                     stopPlayback();
-                    mc.player.sendSystemMessage(Component.literal("§eGUI已关闭，回放终止"));
+                    mc.player.displayClientMessage(Component.literal("§eGUI已关闭，回放终止"), false);
                     return;
                 }
             }
@@ -119,13 +119,13 @@ public class PlaybackManager {
         while (nextAction != null && elapsed >= nextAction.timestamp) {
             if (nextAction instanceof ClickTemplate.ClickAction click) {
                 if (screen != null) {
-                    double absX = screen.leftPos + click.relX;
-                    double absY = screen.topPos + click.relY;
+                    double absX = screen.x + click.relX;
+                    double absY = screen.y + click.relY;
 
                     // 保全：坐标越界校验
                     if (!ModConfig.safetyCoordCheck ||
-                        (absX >= screen.leftPos && absX <= screen.leftPos + screen.width
-                        && absY >= screen.topPos && absY <= screen.topPos + screen.height)) {
+                            (absX >= screen.x && absX <= screen.x + screen.width
+                                    && absY >= screen.y && absY <= screen.y + screen.height)) {
                         screen.mouseClicked(absX, absY, click.button);
                     }
                 }
