@@ -58,14 +58,14 @@ public class RecordManager {
     }
 
     @SubscribeEvent
-    public static void onMouseClick(ScreenEvent.MouseClickedEvent.Pre event) {
+    public static void onMouseClick(ScreenEvent.MouseClicked.Pre event) {
         if (!isRecording || currentTemplate == null) return;
         Screen screen = event.getScreen();
         if (!screen.getClass().getName().equals(currentTemplate.guiClassName)) return;
 
         // 计算相对GUI左上角的坐标
-        double relX = event.getMouseX() - screen.leftPos;
-        double relY = event.getMouseY() - screen.topPos;
+        double relX = event.getMouseX() - screen.getX();
+        double relY = event.getMouseY() - screen.getY();
         long timestamp = System.currentTimeMillis() - startTime;
 
         currentTemplate.actions.add(new ClickTemplate.ClickAction(relX, relY, event.getButton(), timestamp));
