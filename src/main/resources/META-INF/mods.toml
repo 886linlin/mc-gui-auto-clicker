@@ -4,14 +4,15 @@ license="MIT"
 
 [[mods]]
 modId="guiautoclicker"
-version="${file.jarVersion}"
+version="1.0.0"
 displayName="GUI Auto Clicker"
 authors="YourName"
 description="Custom GUI relative coordinate auto clicker for NeoForge 1.21.8"
+side="client"
 
 [[dependencies.guiautoclicker]]
 modId="neoforge"
 mandatory=true
 versionRange="[21.8.0,)"
 ordering="NONE"
-side="CLIENT"
+side="client"
