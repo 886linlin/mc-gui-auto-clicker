@@ -58,7 +58,7 @@ public class RecordManager {
     }
 
     @SubscribeEvent
-    public static void onMouseClick(ScreenMousePressedEvent.Pre event) {
+    public static void onMouseClick(ScreenEvent.MouseClickedEvent.Pre event) {
         if (!isRecording || currentTemplate == null) return;
         Screen screen = event.getScreen();
         if (!screen.getClass().getName().equals(currentTemplate.guiClassName)) return;
