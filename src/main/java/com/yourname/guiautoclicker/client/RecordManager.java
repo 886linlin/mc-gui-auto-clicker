@@ -8,9 +8,9 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.event.screen.ScreenMousePressedEvent;
 
-@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(value = Dist.CLIENT)
 public class RecordManager {
     public static boolean isRecording = false;
     private static ClickTemplate currentTemplate;
@@ -27,23 +27,23 @@ public class RecordManager {
                 String tplName = "方案" + templateCounter++;
                 currentTemplate.templateName = tplName;
                 ModConfig.saveTemplate(guiName, tplName, currentTemplate);
-                mc.player.sendSystemMessage(Component.literal("§a录制完成！已保存为：" + tplName));
+                mc.player.displayClientMessage(Component.literal("§a录制完成！已保存为：" + tplName), false);
             } else {
-                mc.player.sendSystemMessage(Component.literal("§c录制取消：未记录有效操作"));
+                mc.player.displayClientMessage(Component.literal("§c录制取消：未记录有效操作"), false);
             }
             currentTemplate = null;
         } else {
             // 开始录制
             Screen currentScreen = mc.screen;
             if (currentScreen == null) {
-                mc.player.sendSystemMessage(Component.literal("§c请先打开目标GUI再开始录制"));
+                mc.player.displayClientMessage(Component.literal("§c请先打开目标GUI再开始录制"), false);
                 return;
             }
             isRecording = true;
             startTime = System.currentTimeMillis();
             currentTemplate = new ClickTemplate();
             currentTemplate.guiClassName = currentScreen.getClass().getName();
-            mc.player.sendSystemMessage(Component.literal("§e开始录制... 按R结束，按T插入等待"));
+            mc.player.displayClientMessage(Component.literal("§e开始录制... 按R结束，按T插入等待"), false);
         }
     }
 
@@ -52,19 +52,20 @@ public class RecordManager {
         if (!isRecording || currentTemplate == null) return;
         long timestamp = System.currentTimeMillis() - startTime;
         currentTemplate.actions.add(new ClickTemplate.WaitAction(ModConfig.insertWaitDuration, timestamp));
-        Minecraft.getInstance().player.sendSystemMessage(
-            Component.literal(String.format("§e已插入等待节点：%d秒", ModConfig.insertWaitDuration / 1000))
+        Minecraft.getInstance().player.displayClientMessage(
+                Component.literal(String.format("§e已插入等待节点：%d秒", ModConfig.insertWaitDuration / 1000)), false
         );
     }
 
     @SubscribeEvent
-    public static void onMouseClick(ScreenEvent.MouseClickedEvent.Pre event) {
+    public static void onMouseClick(ScreenMousePressedEvent.Pre event) {
         if (!isRecording || currentTemplate == null) return;
         Screen screen = event.getScreen();
         if (!screen.getClass().getName().equals(currentTemplate.guiClassName)) return;
 
-        double relX = event.getMouseX() - screen.leftPos;
-        double relY = event.getMouseY() - screen.topPos;
+        // 计算相对GUI左上角的坐标
+        double relX = event.getMouseX() - screen.x;
+        double relY = event.getMouseY() - screen.y;
         long timestamp = System.currentTimeMillis() - startTime;
 
         currentTemplate.actions.add(new ClickTemplate.ClickAction(relX, relY, event.getButton(), timestamp));
