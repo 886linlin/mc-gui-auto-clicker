@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[21,)"
+license="MIT"
+
+[[mods]]
+modId="guiautoclicker"
+version="${file.jarVersion}"
+displayName="GUI Auto Clicker"
+authors="YourName"
+description="Custom GUI relative coordinate auto clicker for NeoForge 1.21.8"
+
+[[dependencies.guiautoclicker]]
+modId="neoforge"
+mandatory=true
+versionRange="[21.8.0,)"
+ordering="NONE"
+side="CLIENT"
