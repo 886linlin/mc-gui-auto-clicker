@@ -13,12 +13,14 @@ java {
 
 neoForge {
     version = neo_forge_version
-    mappings channel: 'official', version: minecraft_version
 
-    accessTransformers file('src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers {
+        from(project.file('src/main/resources/META-INF/accesstransformer.cfg'))
+    }
 
     runs {
         client {
+            client()
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
@@ -31,10 +33,6 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
-}
-
-dependencies {
-    // 仅客户端模组，服务端无内容
 }
 
 tasks.withType(JavaCompile).configureEach {
