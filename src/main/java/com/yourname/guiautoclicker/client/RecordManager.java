@@ -63,9 +63,9 @@ public class RecordManager {
         Screen screen = event.getScreen();
         if (!screen.getClass().getName().equals(currentTemplate.guiClassName)) return;
 
-        // 计算相对GUI左上角的坐标
-        double relX = event.getMouseX() - screen.x;
-        double relY = event.getMouseY() - screen.y;
+        // 事件返回的本身就是相对GUI左上角的坐标，直接记录
+        double relX = event.getMouseX();
+        double relY = event.getMouseY();
         long timestamp = System.currentTimeMillis() - startTime;
 
         currentTemplate.actions.add(new ClickTemplate.ClickAction(relX, relY, event.getButton(), timestamp));
