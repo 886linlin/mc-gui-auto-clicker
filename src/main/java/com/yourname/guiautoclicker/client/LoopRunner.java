@@ -21,8 +21,8 @@ public class LoopRunner {
         currentRound = 1;
         waitingForNextRound = false;
 
-        Minecraft.getInstance().player.sendSystemMessage(
-            Component.literal(String.format("§a开始循环跑刷，第 %d / %d 轮", currentRound, targetCount))
+        Minecraft.getInstance().player.displayClientMessage(
+                Component.literal(String.format("§a开始循环跑刷，第 %d / %d 轮", currentRound, targetCount)), false
         );
     }
 
@@ -35,8 +35,8 @@ public class LoopRunner {
         currentRound = 1;
         waitingForNextRound = false;
 
-        Minecraft.getInstance().player.sendSystemMessage(
-            Component.literal("§a开始无限循环跑刷，第 1 / ∞ 轮")
+        Minecraft.getInstance().player.displayClientMessage(
+                Component.literal("§a开始无限循环跑刷，第 1 / ∞ 轮"), false
         );
     }
 
@@ -44,7 +44,7 @@ public class LoopRunner {
         isLooping = false;
         waitingForNextRound = false;
         PlaybackManager.stopPlayback();
-        Minecraft.getInstance().player.sendSystemMessage(Component.literal("§c循环已停止"));
+        Minecraft.getInstance().player.displayClientMessage(Component.literal("§c循环已停止"), false);
     }
 
     // 客户端Tick中调用
@@ -56,13 +56,13 @@ public class LoopRunner {
                 waitingForNextRound = false;
                 if (targetCount > 0 && currentRound >= targetCount) {
                     stopLoop();
-                    Minecraft.getInstance().player.sendSystemMessage(Component.literal("§a所有轮次执行完成！"));
+                    Minecraft.getInstance().player.displayClientMessage(Component.literal("§a所有轮次执行完成！"), false);
                     return;
                 }
                 currentRound++;
                 String total = targetCount > 0 ? String.valueOf(targetCount) : "∞";
-                Minecraft.getInstance().player.sendSystemMessage(
-                    Component.literal(String.format("§e第 %d / %s 轮开始", currentRound, total))
+                Minecraft.getInstance().player.displayClientMessage(
+                        Component.literal(String.format("§e第 %d / %s 轮开始", currentRound, total)), false
                 );
                 PlaybackManager.startPlayback(targetGuiName);
             }
