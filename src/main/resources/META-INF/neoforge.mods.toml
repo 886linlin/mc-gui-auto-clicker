@@ -1,0 +1,25 @@
+modLoader="neoforge"
+loaderVersion="[21.8,)"
+license="MIT"
+
+[[mods]]
+modId="guiautoclicker"
+version="1.0.0"
+displayName="GUI Auto Clicker"
+authors="YourName"
+description="GUI auto clicker for NeoForge 1.21.8"
+side="client"
+
+[[dependencies.guiautoclicker]]
+modId="neoforge"
+mandatory=true
+versionRange="[21.8.0,)"
+ordering="NONE"
+side="client"
+
+[[dependencies.guiautoclicker]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.8,1.21.9)"
+ordering="NONE"
+side="client"
