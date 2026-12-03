@@ -119,13 +119,13 @@ public class PlaybackManager {
         while (nextAction != null && elapsed >= nextAction.timestamp) {
             if (nextAction instanceof ClickTemplate.ClickAction click) {
                 if (screen != null) {
-                    double absX = screen.leftPos + click.relX;
-                    double absY = screen.topPos + click.relY;
+                    double absX = screen.getX() + click.relX;
+                    double absY = screen.getY() + click.relY;
 
                     // 保全：坐标越界校验
                     if (!ModConfig.safetyCoordCheck ||
-                            (absX >= screen.leftPos && absX <= screen.leftPos + screen.width
-                                    && absY >= screen.topPos && absY <= screen.topPos + screen.height)) {
+                            (absX >= screen.getX() && absX <= screen.getX() + screen.width
+                                    && absY >= screen.getY() && absY <= screen.getY() + screen.height)) {
                         screen.mouseClicked(absX, absY, click.button);
                     }
                 }
