@@ -119,14 +119,11 @@ public class PlaybackManager {
         while (nextAction != null && elapsed >= nextAction.timestamp) {
             if (nextAction instanceof ClickTemplate.ClickAction click) {
                 if (screen != null) {
-                    double absX = screen.x + click.relX;
-                    double absY = screen.y + click.relY;
-
-                    // 保全：坐标越界校验
+                    // 直接传入相对坐标，mouseClicked 原生方法本身就接受相对坐标
                     if (!ModConfig.safetyCoordCheck ||
-                            (absX >= screen.x && absX <= screen.x + screen.width
-                                    && absY >= screen.y && absY <= screen.y + screen.height)) {
-                        screen.mouseClicked(absX, absY, click.button);
+                            (click.relX >= 0 && click.relX <= screen.width
+                                    && click.relY >= 0 && click.relY <= screen.height)) {
+                        screen.mouseClicked(click.relX, click.relY, click.button);
                     }
                 }
             } else if (nextAction instanceof ClickTemplate.WaitAction wait) {
